@@ -1,0 +1,23 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Display Files
+      run: ls -la
+
+    - name: Run Script
+      run: bash scripts/system_info.sh
+
+    - name: Build Successful
+      run: echo "CI/CD Pipeline Working"
